@@ -1,0 +1,36 @@
+#include <ThingerESP8266.h>
+
+// 🔹 Credenciales Thinger
+#define USERNAME "Gisella__Beltran"
+#define DEVICE_ID "2ledsthinger"
+#define DEVICE_CREDENTIAL "12345678"
+
+// 🔹 Datos WiFi
+#define SSID "TU_WIFI"
+#define SSID_PASSWORD "TU_CONTRASEÑA"
+
+// 🔹 Crear objeto thinger
+ThingerESP8266 thing(USERNAME, DEVICE_ID, DEVICE_CREDENTIAL);
+
+// 🔹 Pines LED
+#define LED1 8
+#define LED2 9
+
+void setup() {
+  Serial.begin(9600);
+
+  // Conectar WiFi
+  thing.add_wifi(SSID, SSID_PASSWORD);
+
+  // Configurar pines como salida
+  pinMode(LED1, OUTPUT);
+  pinMode(LED2, OUTPUT);
+
+  // Crear recursos digitales en Thinger
+  thing["led1"] << digitalPin(LED1);
+  thing["led2"] << digitalPin(LED2);
+}
+
+void loop() {
+  thing.handle();
+}
